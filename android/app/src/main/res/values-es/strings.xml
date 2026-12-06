@@ -20,7 +20,9 @@
     <string name="confirm_link_body">Un enlace pidió a OneWord descargar y leer una página de %1$s. Impórtala solo si abriste tú ese enlace.</string>
     <string name="delete_title">¿Eliminar de la biblioteca?</string>
     <string name="delete_body">«%1$s» y su progreso de lectura se eliminarán de este dispositivo.</string>
-    <string name="doc_meta">%1$d%% · %2$d palabras · faltan %3$d min</string>
+    <string name="doc_words">%1$d palabras</string>
+    <string name="doc_minutes_left">%1$d min restantes</string>
+    <string name="doc_under_minute">Menos de 1 min</string>
     <string name="empty_title">Tu biblioteca está vacía</string>
     <string name="empty_body">Importa un archivo EPUB, PDF o de texto, un artículo web, o pega cualquier texto. Todo se queda en este dispositivo.</string>
     <string name="try_sample">Probar un texto de ejemplo</string>

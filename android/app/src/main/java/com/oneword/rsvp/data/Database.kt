@@ -34,6 +34,8 @@ data class DocumentSummary(
     val currentIndex: Int,
     val createdAt: Long,
     val lastOpenedAt: Long?,
+    /** Começo do texto, para a prévia na lista. */
+    val snippet: String,
 )
 
 @Entity(tableName = "sessions", indices = [Index("documentId")])
@@ -49,7 +51,7 @@ data class SessionEntity(
 @Dao
 interface DocumentDao {
     @Query(
-        "SELECT id, title, wordCount, currentIndex, createdAt, lastOpenedAt FROM documents " +
+        "SELECT id, title, wordCount, currentIndex, createdAt, lastOpenedAt, substr(text, 1, 160) AS snippet FROM documents " +
             "ORDER BY COALESCE(lastOpenedAt, createdAt) DESC"
     )
     fun observeSummaries(): Flow<List<DocumentSummary>>

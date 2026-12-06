@@ -21,7 +21,9 @@
     <string name="confirm_link_body">A link asked OneWord to download and read a page from %1$s. Import it only if you opened this link yourself.</string>
     <string name="delete_title">Delete from library?</string>
     <string name="delete_body">“%1$s” and its reading progress will be removed from this device.</string>
-    <string name="doc_meta">%1$d%% · %2$d words · %3$d min left</string>
+    <string name="doc_words">%1$d words</string>
+    <string name="doc_minutes_left">%1$d min left</string>
+    <string name="doc_under_minute">Under 1 min</string>
     <string name="empty_title">Your library is empty</string>
     <string name="empty_body">Import an EPUB, PDF or text file, a web article, or paste any text. Everything stays on this device.</string>
     <string name="try_sample">Try a sample text</string>
