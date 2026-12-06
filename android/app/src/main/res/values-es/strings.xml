@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_library">Biblioteca</string>
+    <string name="tab_stats">Estadísticas</string>
+    <string name="tab_settings">Ajustes</string>
+
+    <string name="add">Añadir</string>
+    <string name="import_file">Importar archivo (TXT, EPUB, PDF)</string>
+    <string name="import_web">Importar artículo web</string>
+    <string name="paste_text">Pegar texto</string>
+    <string name="url_hint">Dirección de la página (https://…)</string>
+    <string name="import_action">Importar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Guardar</string>
+    <string name="ok">OK</string>
+    <string name="delete">Eliminar</string>
+    <string name="title_hint">Título (opcional)</string>
+    <string name="text_hint">Texto</string>
+    <string name="confirm_link_title">¿Importar esta página?</string>
+    <string name="confirm_link_body">Un enlace pidió a OneWord descargar y leer una página de %1$s. Impórtala solo si abriste tú ese enlace.</string>
+    <string name="delete_title">¿Eliminar de la biblioteca?</string>
+    <string name="delete_body">«%1$s» y su progreso de lectura se eliminarán de este dispositivo.</string>
+    <string name="doc_meta">%1$d%% · %2$d palabras · faltan %3$d min</string>
+    <string name="empty_title">Tu biblioteca está vacía</string>
+    <string name="empty_body">Importa un archivo EPUB, PDF o de texto, un artículo web, o pega cualquier texto. Todo se queda en este dispositivo.</string>
+    <string name="try_sample">Probar un texto de ejemplo</string>
+    <string name="sample_title">Bienvenido a OneWord</string>
+    <string name="sample_text">OneWord te muestra una palabra a la vez, justo donde ya están tus ojos. Cada palabra se alinea en su punto óptimo de reconocimiento, la letra roja, para que no tengas que recorrer la línea con la mirada. Empieza a una velocidad cómoda, cerca de 300 palabras por minuto. Cuando el ritmo te resulte fácil, súbelo un poco. Las pausas después de comas y puntos dan tiempo al cerebro para cerrar cada idea. Toca la palabra para pausar cuando quieras.</string>
+
+    <string name="error_invalid_url">Esa dirección no es una página web (usa https://…).</string>
+    <string name="error_network">No se pudo descargar la página. Revisa la conexión e inténtalo de nuevo.</string>
+    <string name="error_no_text">No se encontró texto legible.</string>
+    <string name="error_unsupported">Tipo de archivo no compatible. Usa TXT, EPUB o PDF.</string>
+    <string name="error_too_large">Este archivo es demasiado grande para importarlo.</string>
+    <string name="error_encrypted">Este PDF está protegido con contraseña.</string>
+    <string name="error_corrupt">No se pudo leer el archivo.</string>
+
+    <string name="ad_label">Anuncio</string>
+    <string name="back">Atrás</string>
+    <string name="reader_finished">Terminaste este texto.\nToca para leerlo de nuevo.</string>
+    <string name="previous_sentence">Frase anterior</string>
+    <string name="next_sentence">Frase siguiente</string>
+    <string name="back_10">Retroceder 10 palabras</string>
+    <string name="forward_10">Avanzar 10 palabras</string>
+    <string name="play">Leer</string>
+    <string name="pause">Pausar</string>
+    <string name="reader_position">Palabra %1$d de %2$d</string>
+    <string name="wpm_value">%1$d palabras por minuto</string>
+
+    <string name="stat_words">Palabras leídas</string>
+    <string name="stat_avg_wpm">Velocidad media (ppm)</string>
+    <string name="stat_time">Tiempo de lectura</string>
+    <string name="stat_saved">Tiempo ahorrado</string>
+    <string name="stat_sessions">Sesiones</string>
+    <string name="stat_streak">Racha de lectura</string>
+    <string name="stat_saved_note">El tiempo ahorrado compara tu lectura con un ritmo habitual de %1$d palabras por minuto.</string>
+    <string name="minutes_value">%1$d min</string>
+    <string name="hours_minutes_value">%1$d h %2$d min</string>
+    <plurals name="days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+
+    <string name="settings_reading">Lectura</string>
+    <string name="settings_orp">Resaltar la letra de enfoque en rojo</string>
+    <string name="settings_ads">Anuncios</string>
+    <string name="settings_ads_body">OneWord es gratis y muestra un pequeño banner en la Biblioteca y las Estadísticas, nunca mientras lees. Una compra única elimina los anuncios en esta cuenta de Google.</string>
+    <string name="remove_ads">Quitar anuncios</string>
+    <string name="remove_ads_price">Quitar anuncios · %1$s</string>
+    <string name="restore_purchase">Restaurar compra</string>
+    <string name="ads_removed_thanks">Anuncios eliminados. ¡Gracias por apoyar OneWord!</string>
+    <string name="purchase_pending">Pago pendiente. Los anuncios desaparecerán cuando Google Play lo confirme.</string>
+    <string name="settings_privacy">Privacidad</string>
+    <string name="settings_privacy_body">Tus textos y tu historial de lectura se quedan en este dispositivo. Los anuncios usan Google AdMob, que solo muestra anuncios personalizados si das tu consentimiento.</string>
+    <string name="privacy_options">Opciones de privacidad de anuncios</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="open_source_licenses">Licencias de código abierto</string>
+    <string name="licenses_body">Android Jetpack y Jetpack Compose — Apache License 2.0\nKotlin y kotlinx.coroutines — Apache License 2.0\njsoup — MIT License\nPdfBox-Android — Apache License 2.0\nGoogle Mobile Ads, User Messaging Platform y Play Billing — Términos del Servicio de las API de Google</string>
+    <string name="version_value">Versión %1$s</string>
+</resources>

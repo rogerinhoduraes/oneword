@@ -1,0 +1,64 @@
+# OneWord — plano vivo
+
+Leitor de leitura dinâmica (uma palavra por vez) para iPhone/iPad/Mac, Android, Chrome e navegador.
+
+## Ler no iPhone, iPad e Mac {#ios}
+tech: app SwiftUI + SwiftData, AdMob/UMP, StoreKit
+files: [OneWord/**, OneWord.xcodeproj/**, Package.swift, Products.storekit]
+links: [chrome, site]
+
+- [x] Publicar na App Store em 174 países (sem a China continental) {#ios-worldwide}
+  by: claude
+- [x] Enviar a versão 1.0.3 com a nova classificação etária respondida {#ios-103}
+  by: claude
+
+## Ler no Android {#android}
+tech: app nativo Kotlin + Jetpack Compose (AGP 9, Kotlin embutido), Room, AdMob + UMP, Play Billing
+files: [android/**]
+links: [chrome, site]
+
+- [x] Montar o projeto Android que compila e roda os testes {#android-scaffold}
+  by: claude
+- [x] Ler um texto palavra por palavra com o ponto de foco, a velocidade e as pausas iguais às do iPhone {#android-reader}
+  by: claude
+  tech: port de ORPHelper, RSVPConfiguration.duration e TextParser, com testes espelhando o iOS
+- [x] Guardar a biblioteca e continuar de onde parou {#android-library}
+  by: claude
+- [x] Importar TXT, EPUB, PDF e artigos da web {#android-import}
+  by: claude
+  tech: jsoup (EPUB/HTML), pdfbox-android (PDF), só HTTPS
+  nota: web testado no emulador; EPUB por teste unitário; PDF ainda não testado com arquivo real
+- [x] Receber textos e links de outros apps e da extensão do Chrome (`oneword://`), pedindo confirmação antes de baixar um link {#android-intake}
+  by: claude
+- [x] Mostrar estatísticas de leitura (palavras, sessões, velocidade média, sequência de dias) {#android-stats}
+  by: claude
+- [ ] Mostrar anúncios só depois do consentimento e vender a remoção dos anúncios com o preço da Play Store {#android-monetize}
+  from: agent
+  tech: UMP antes de inicializar o AdMob; banner rotulado "Anúncio"; produto com.oneword.removeads; IDs de teste até o dono criar o app Android no AdMob
+  nota: código pronto e banner de teste aparecendo no emulador; compra e formulário de consentimento real só dá para conferir com o app criado no Play Console e no AdMob
+- [x] Traduzir o app para português, inglês e espanhol {#android-i18n}
+  by: claude
+- [ ] Deixar o app pronto para a conformidade antes de publicar {#android-compliance}
+  from: agent
+  tech: itens 4, 7, 10–12, 15, 17, 22, 25–27, 29, 32, 36–38, 40 do checklist — sem tráfego HTTP aberto, deep link validado, política de privacidade cobrindo o Android, formulário "Segurança dos dados" da Play, licenças das bibliotecas na tela, chave de assinatura fora do repositório, rodada Android no docs/CONFORMIDADE.md
+- [ ] Publicar na Google Play {#android-publish}
+  from: roadmap
+  tech: conta Play (US$ 25), app no AdMob para Android, chave de upload, ficha da loja, teste fechado exigido para contas novas
+
+## Enviar artigos pelo Chrome {#chrome}
+tech: extensão Manifest V3
+files: [chrome-extension/**]
+links: [ios, android]
+
+## Ler no navegador {#cloud}
+tech: servidor Node.js + leitor web
+files: [oneword-cloud/**]
+
+## Mostrar o site e as páginas legais {#site}
+tech: GitHub Pages
+files: [docs/**]
+links: [ios, android]
+
+## decisions
+- 2026-12-06 — Android como app nativo em Kotlin + Jetpack Compose, numa pasta `android/` no mesmo repositório. Alternativa descartada: empacotar o leitor web do `oneword-cloud` (TWA), porque AdMob e Play Billing não funcionam num app web empacotado. Escopo da primeira versão: leitor, biblioteca, importação (TXT/EPUB/PDF/web), compartilhamento e `oneword://`, estatísticas, anúncios com consentimento, compra para remover anúncios, 3 idiomas. Fica para depois: OCR por câmera (ML Kit), narração, tradução, flashcards e resumos.
+- 2026-12-06 — Componente novo "Ler no Android": já tem tarefas próprias, arquivos que nenhum outro componente cobre (`android/**`) e remover mudaria o produto.

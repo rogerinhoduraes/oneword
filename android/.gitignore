@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+# Credenciais de assinatura e IDs de produção ficam fora do repositório
+keystore.properties
+*.jks
+*.keystore
