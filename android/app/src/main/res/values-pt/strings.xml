@@ -20,7 +20,6 @@
     <string name="confirm_link_body">Um link pediu ao OneWord para baixar e ler uma página de %1$s. Importe só se foi você quem abriu esse link.</string>
     <string name="delete_title">Apagar da biblioteca?</string>
     <string name="delete_body">“%1$s” e o progresso de leitura serão removidos deste aparelho.</string>
-    <string name="doc_words">%1$d palavras</string>
     <string name="doc_minutes_left">%1$d min restantes</string>
     <string name="doc_under_minute">Menos de 1 min</string>
     <string name="empty_title">Sua biblioteca está vazia</string>
@@ -60,7 +59,6 @@
     <string name="stat_last_7_days">Últimos 7 dias</string>
     <string name="stat_recent">Últimas leituras</string>
     <string name="stat_no_sessions">Leia algo no OneWord para ver suas sessões aqui.</string>
-    <string name="session_meta">%1$d palavras · %2$d ppm</string>
     <string name="minutes_value">%1$d min</string>
     <string name="hours_minutes_value">%1$d h %2$d min</string>
     <plurals name="days">
@@ -89,4 +87,14 @@
     <string name="privacy_policy">Política de privacidade</string>
     <string name="open_source_licenses">Licenças de código aberto</string>
     <string name="licenses_body">Android Jetpack e Jetpack Compose — Apache License 2.0\nKotlin e kotlinx.coroutines — Apache License 2.0\njsoup — MIT License\nPdfBox-Android — Apache License 2.0\nGoogle Mobile Ads, User Messaging Platform e Play Billing — Termos de Serviço das APIs do Google</string>
+    <plurals name="doc_words">
+        <item quantity="one">%1$d palavra</item>
+        <item quantity="many">%1$d palavras</item>
+        <item quantity="other">%1$d palavras</item>
+    </plurals>
+    <plurals name="session_meta">
+        <item quantity="one">%1$d palavra · %2$d ppm</item>
+        <item quantity="many">%1$d palavras · %2$d ppm</item>
+        <item quantity="other">%1$d palavras · %2$d ppm</item>
+    </plurals>
 </resources>

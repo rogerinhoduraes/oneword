@@ -39,9 +39,8 @@ links: [chrome, site]
 - [ ] Deixar o app pronto para a conformidade antes de publicar {#android-compliance}
   from: agent
   tech: itens 4, 7, 10–12, 15, 17, 22, 25–27, 29, 32, 36–38, 40 do checklist — sem tráfego HTTP aberto, deep link validado, política de privacidade cobrindo o Android, formulário "Segurança dos dados" da Play, licenças das bibliotecas na tela, chave de assinatura fora do repositório, rodada Android no docs/CONFORMIDADE.md
-- [~] Deixar o app Android com a mesma cara do iPhone {#android-look}
+- [x] Deixar o app Android com a mesma cara do iPhone {#android-look}
   by: claude
-  from: agent
   tech: tema (cores iOS, títulos grandes, barra de abas) + Biblioteca, Estatísticas, Ajustes e Leitor redesenhados no Compose
 - [~] Publicar na Google Play {#android-publish}
   by: claude

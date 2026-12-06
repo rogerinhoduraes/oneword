@@ -234,7 +234,7 @@ private fun RecentCard(items: List<Triple<String, Long, Pair<Int, Int>>>, zone: 
                     )
                 }
                 Text(
-                    stringResource(R.string.session_meta, numbers.first, numbers.second),
+                    pluralStringResource(R.plurals.session_meta, numbers.first, numbers.first, numbers.second),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

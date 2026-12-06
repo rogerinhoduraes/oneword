@@ -62,6 +62,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -275,7 +276,7 @@ private fun DocumentRow(doc: DocumentSummary, wpm: Int, onClick: () -> Unit, onL
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.AutoMirrored.Outlined.Notes, contentDescription = null, tint = secondary, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(R.string.doc_words, doc.wordCount), style = MaterialTheme.typography.labelSmall, color = secondary)
+            Text(pluralStringResource(R.plurals.doc_words, doc.wordCount, doc.wordCount), style = MaterialTheme.typography.labelSmall, color = secondary)
             Spacer(Modifier.weight(1f))
             Icon(Icons.Outlined.Schedule, contentDescription = null, tint = secondary, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(4.dp))
