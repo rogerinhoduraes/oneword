@@ -77,11 +77,15 @@
     <string name="restore_purchase">Restaurar compra</string>
     <string name="ads_removed_thanks">Anúncios removidos. Obrigado por apoiar o OneWord!</string>
     <string name="purchase_pending">Pagamento pendente. Os anúncios somem assim que o Google Play confirmar.</string>
+    <string name="purchase_unavailable">A compra só fica disponível com o OneWord instalado pela Google Play.</string>
+    <string name="settings_about">Sobre</string>
+    <string name="settings_speed">Velocidade de leitura</string>
+    <string name="version_label">Versão</string>
+    <string name="wpm_short">%1$d ppm</string>
     <string name="settings_privacy">Privacidade</string>
     <string name="settings_privacy_body">Seus textos e o histórico de leitura ficam neste aparelho. Os anúncios usam o Google AdMob, que só mostra anúncios personalizados se você consentir.</string>
     <string name="privacy_options">Opções de privacidade dos anúncios</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="open_source_licenses">Licenças de código aberto</string>
     <string name="licenses_body">Android Jetpack e Jetpack Compose — Apache License 2.0\nKotlin e kotlinx.coroutines — Apache License 2.0\njsoup — MIT License\nPdfBox-Android — Apache License 2.0\nGoogle Mobile Ads, User Messaging Platform e Play Billing — Termos de Serviço das APIs do Google</string>
-    <string name="version_value">Versão %1$s</string>
 </resources>

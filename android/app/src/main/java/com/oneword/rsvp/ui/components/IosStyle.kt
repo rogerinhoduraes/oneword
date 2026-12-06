@@ -18,7 +18,15 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.draw.shadow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -152,3 +160,55 @@ fun Pill(text: String, color: Color) {
 /** Espaço vertical padrão entre seções. */
 @Composable
 fun SectionGap() = Spacer(Modifier.height(24.dp).width(1.dp))
+
+/** Slider fino com botão branco redondo, como o do iOS. Toque ou arraste para mudar. */
+@Composable
+fun IosSlider(
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
+    onValueChangeFinished: (() -> Unit)? = null,
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    val span = valueRange.endInclusive - valueRange.start
+    val fraction = if (span > 0f) ((value - valueRange.start) / span).coerceIn(0f, 1f) else 0f
+    val latestChange by rememberUpdatedState(onValueChange)
+    val latestFinish by rememberUpdatedState(onValueChangeFinished)
+    val thumb = 26.dp
+    BoxWithConstraints(
+        modifier.fillMaxWidth().height(44.dp)
+            .pointerInput(valueRange) {
+                val half = thumb.toPx() / 2
+                fun valueAt(x: Float): Float {
+                    val usable = (size.width - 2 * half).coerceAtLeast(1f)
+                    val f = ((x - half) / usable).coerceIn(0f, 1f)
+                    return valueRange.start + f * span
+                }
+                detectTapGestures { offset ->
+                    latestChange(valueAt(offset.x))
+                    latestFinish?.invoke()
+                }
+            }
+            .pointerInput(valueRange) {
+                val half = thumb.toPx() / 2
+                fun valueAt(x: Float): Float {
+                    val usable = (size.width - 2 * half).coerceAtLeast(1f)
+                    val f = ((x - half) / usable).coerceIn(0f, 1f)
+                    return valueRange.start + f * span
+                }
+                detectHorizontalDragGestures(
+                    onDragStart = { latestChange(valueAt(it.x)) },
+                    onDragEnd = { latestFinish?.invoke() },
+                    onDragCancel = { latestFinish?.invoke() },
+                ) { change, _ -> latestChange(valueAt(change.position.x)) }
+            },
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        ThinProgress(fraction, accent, Modifier.padding(horizontal = thumb / 2))
+        Box(
+            Modifier.offset(x = (maxWidth - thumb) * fraction).size(thumb)
+                .shadow(3.dp, CircleShape).background(Color.White, CircleShape),
+        )
+    }
+}
