@@ -45,6 +45,12 @@ links: [chrome, site]
 - [~] Publicar na Google Play {#android-publish}
   by: claude
   tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: ficha da loja, conteúdo do app (privacidade, anúncios, classificação, segurança dos dados), mensagem UMP do AdMob cobrindo o Android, produção
+  - [x] Preparar ícone, imagem de destaque, capturas e textos da ficha (en/pt/es) {#android-store-assets}
+    by: claude
+    tech: android/store/ (listing.md, icon-512.png, feature-1024x500.png, screenshots/phone/)
+  - [x] Rascunhar as respostas das declarações da Play para o dono aprovar {#android-declarations-draft}
+    by: claude
+    tech: android/store/declaracoes.md
 
 ## Enviar artigos pelo Chrome {#chrome}
 tech: extensão Manifest V3
