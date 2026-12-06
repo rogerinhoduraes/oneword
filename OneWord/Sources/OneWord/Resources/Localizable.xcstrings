@@ -11288,6 +11288,57 @@
           }
         }
       }
+    },
+    "Importar artigo da web?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import web article?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Importar artículo web?"
+          }
+        }
+      }
+    },
+    "Importar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
+        }
+      }
+    },
+    "O OneWord vai baixar o conteúdo de %@ e adicioná-lo à sua biblioteca.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneWord will download the content from %@ and add it to your library."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneWord descargará el contenido de %@ y lo agregará a tu biblioteca."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

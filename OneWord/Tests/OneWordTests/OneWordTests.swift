@@ -1052,6 +1052,20 @@ final class OneWordTests: XCTestCase {
         XCTAssertEqual(server.defaultPort, 8765)
         XCTAssertFalse(server.isRunning)
     }
+
+    /// Só links que baixam uma URL externa exigem confirmação do usuário.
+    @MainActor
+    func testDeepLinkWebImportTargetNeedsConfirmationOnlyForDownloads() {
+        let manager = DeepLinkManager.shared
+        let open = URL(string: "oneword://open?url=https%3A%2F%2Fexemplo.com%2Fartigo")!
+        let importLink = URL(string: "oneword://import?url=https://exemplo.com/a")!
+        XCTAssertEqual(manager.webImportTarget(in: open)?.absoluteString, "https://exemplo.com/artigo")
+        XCTAssertEqual(manager.webImportTarget(in: importLink)?.host, "exemplo.com")
+
+        XCTAssertNil(manager.webImportTarget(in: URL(string: "oneword://read?text=Ola")!))
+        XCTAssertNil(manager.webImportTarget(in: URL(string: "oneword://open?text=Ola")!))
+        XCTAssertNil(manager.webImportTarget(in: URL(string: "https://exemplo.com/?url=https://x.com")!))
+    }
 }
 
 
