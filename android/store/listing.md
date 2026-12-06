@@ -1,8 +1,8 @@
 # Ficha da Google Play — OneWord (com.oneword.rsvp)
 
-Material em `android/store/`: `icon-512.png`, `feature-1024x500.png`, `screenshots/phone/1-4*.png` (1080×2424, capturados no emulador com dados de demonstração; o banner de anúncio foi escondido só para a captura).
+Material em `android/store/`: `icon-512.png`, `feature-1024x500-{pt,en,es}.png` e `screenshots/phone-{pt,en,es}/` (1080×1920, 9:16, sem transparência, com legenda; montadas sobre capturas do emulador com dados de demonstração; o banner de anúncio foi escondido só para a captura). As capturas cruas ficam em `screenshots/phone/`.
 
-Idioma padrão sugerido: inglês (en-US), com traduções pt-BR e es-419. As capturas em inglês valem para os três.
+No Play Console: idioma padrão pt-BR, com traduções en-US e es-419, cada uma com o próprio destaque e as próprias capturas. Declaração de recursos de IA: "Não rotular recursos" (imagens geradas por código, sem IA generativa).
 
 ## en-US
 

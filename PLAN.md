@@ -44,13 +44,22 @@ links: [chrome, site]
   tech: tema (cores iOS, títulos grandes, barra de abas) + Biblioteca, Estatísticas, Ajustes e Leitor redesenhados no Compose
 - [~] Publicar na Google Play {#android-publish}
   by: claude
-  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: ficha da loja, conteúdo do app (privacidade, anúncios, classificação, segurança dos dados), mensagem UMP do AdMob cobrindo o Android, produção
+  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: e-mail de contato + classificação IARC, política de privacidade com a seção do Android, conformidade completa, merge do PR #23, envio para produção
   - [x] Preparar ícone, imagem de destaque, capturas e textos da ficha (en/pt/es) {#android-store-assets}
     by: claude
-    tech: android/store/ (listing.md, icon-512.png, feature-1024x500.png, screenshots/phone/)
+    tech: android/store/ (listing.md, icon-512.png, feature-1024x500-{pt,en,es}.png, screenshots/phone-{pt,en,es}/)
   - [x] Rascunhar as respostas das declarações da Play para o dono aprovar {#android-declarations-draft}
     by: claude
     tech: android/store/declaracoes.md
+  - [x] Configurar a mensagem de consentimento europeia do AdMob para o app Android {#android-ump-message}
+    by: claude
+  - [x] Preencher a ficha da loja em pt-BR, en-US e es-419 no Play Console {#android-listing-console}
+    by: claude
+  - [x] Preencher categoria e declarações do conteúdo do app (privacidade, anúncios, login, público-alvo, ID de publicidade, segurança dos dados, governo/finanças/saúde) {#android-app-content}
+    by: claude
+    tech: segurança dos dados marca os dados do AdMob como coletados e compartilhados, como diz a página do Google para o SDK
+  - [ ] Informar o e-mail de contato e responder a classificação etária (IARC) {#android-contact-iarc}
+    from: agent
 
 ## Enviar artigos pelo Chrome {#chrome}
 tech: extensão Manifest V3
