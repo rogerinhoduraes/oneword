@@ -66,7 +66,7 @@ links: [chrome, site]
     tech: contato rogerio.duraes@gmail.com + site; IARC: Livre (ClassInd/ESRB), PEGI 3, 3+ no resto do mundo
   - [~] Acrescentar o Android à política de privacidade e publicar {#android-privacy-policy}
     by: claude
-    tech: commit 64d5703 sobre o branch do PR #21 (fix/conformidade-20261206), ainda não enviado; falta o prazo de guarda das mensagens de contato e a decisão de tirar o aviso de rascunho
+    tech: commits 64d5703 e c4fcef5 no PR #21 (fix/conformidade-20261206), enviados; vai ao ar no merge do PR #21
 
 ## Enviar artigos pelo Chrome {#chrome}
 tech: extensão Manifest V3
@@ -83,6 +83,7 @@ files: [docs/**]
 links: [ios, android]
 
 ## decisions
+- 2026-12-06 — Política de privacidade: Novo Consultoria & Software Ltda é a controladora dos apps iOS e Android (o app iOS também está em nome da empresa); sem CNPJ por enquanto; mensagens de contato guardadas até 12 meses após a resposta; a página vai ao ar sem a faixa de rascunho, com a marca [REVISAR COM JURÍDICO] só em comentário, até a revisão jurídica.
 - 2026-12-06 — Primeira publicação do Android vai direto para produção, nos mesmos países do iPhone (sem China), versão 1.0.1 (2) com o visual novo. O PR #23 entra no master antes do envio, junto com a política de privacidade atualizada para o Android; mensagem de consentimento (UMP/GDPR) do AdMob configurada para o app Android. Respostas das declarações da Play passam pelo dono antes de enviar.
 - 2026-12-06 — Visual do Android passa a seguir o do app iOS (azul do sistema, fundo cinza-claro com cartões brancos, lista agrupada, títulos grandes), a pedido do dono que achou o padrão Material ruim. Só tema e telas mudam; spec em `docs/superpowers/specs/2026-12-06-android-visual-ios-design.md`.
 - 2026-12-06 — Android como app nativo em Kotlin + Jetpack Compose, numa pasta `android/` no mesmo repositório. Alternativa descartada: empacotar o leitor web do `oneword-cloud` (TWA), porque AdMob e Play Billing não funcionam num app web empacotado. Escopo da primeira versão: leitor, biblioteca, importação (TXT/EPUB/PDF/web), compartilhamento e `oneword://`, estatísticas, anúncios com consentimento, compra para remover anúncios, 3 idiomas. Fica para depois: OCR por câmera (ML Kit), narração, tradução, flashcards e resumos.
