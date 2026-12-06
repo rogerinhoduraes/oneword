@@ -1,6 +1,13 @@
 package com.oneword.rsvp.ui
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
@@ -58,7 +65,9 @@ fun OneWordNavHost(container: AppContainer) {
     Scaffold(
         bottomBar = {
             if (showTabs) {
-                NavigationBar {
+                Column {
+                HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer, tonalElevation = 0.dp) {
                     Tab.entries.forEach { tab ->
                         NavigationBarItem(
                             selected = route == tab.route,
@@ -71,13 +80,21 @@ fun OneWordNavHost(container: AppContainer) {
                             },
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = { Text(stringResource(tab.label)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = Color.Transparent,
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
                         )
                     }
+                }
                 }
             }
         },
     ) { padding ->
-        NavHost(nav, startDestination = Tab.Library.route, modifier = Modifier.padding(padding)) {
+        NavHost(nav, startDestination = Tab.Library.route, modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Tab.Library.route) {
                 LibraryScreen(container, onOpen = { id -> nav.navigate("reader/$id") })
             }
