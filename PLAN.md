@@ -47,7 +47,7 @@ links: [chrome, site]
   tech: tema (cores iOS, títulos grandes, barra de abas) + Biblioteca, Estatísticas, Ajustes e Leitor redesenhados no Compose
 - [~] Publicar na Google Play {#android-publish}
   by: claude
-  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: e-mail de contato + classificação IARC, política de privacidade com a seção do Android, conformidade completa, merge do PR #23, envio para produção
+  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: publicar a política com a seção do Android, conformidade completa, merge do PR #23, envio para produção
   - [x] Preparar ícone, imagem de destaque, capturas e textos da ficha (en/pt/es) {#android-store-assets}
     by: claude
     tech: android/store/ (listing.md, icon-512.png, feature-1024x500-{pt,en,es}.png, screenshots/phone-{pt,en,es}/)
@@ -61,8 +61,12 @@ links: [chrome, site]
   - [x] Preencher categoria e declarações do conteúdo do app (privacidade, anúncios, login, público-alvo, ID de publicidade, segurança dos dados, governo/finanças/saúde) {#android-app-content}
     by: claude
     tech: segurança dos dados marca os dados do AdMob como coletados e compartilhados, como diz a página do Google para o SDK
-  - [ ] Informar o e-mail de contato e responder a classificação etária (IARC) {#android-contact-iarc}
-    from: agent
+  - [x] Informar o e-mail de contato e responder a classificação etária (IARC) {#android-contact-iarc}
+    by: claude
+    tech: contato rogerio.duraes@gmail.com + site; IARC: Livre (ClassInd/ESRB), PEGI 3, 3+ no resto do mundo
+  - [~] Acrescentar o Android à política de privacidade e publicar {#android-privacy-policy}
+    by: claude
+    tech: commit 64d5703 sobre o branch do PR #21 (fix/conformidade-20261206), ainda não enviado; falta o prazo de guarda das mensagens de contato e a decisão de tirar o aviso de rascunho
 
 ## Enviar artigos pelo Chrome {#chrome}
 tech: extensão Manifest V3
