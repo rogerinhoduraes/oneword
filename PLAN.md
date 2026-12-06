@@ -53,7 +53,7 @@ links: [chrome, site]
   tech: tema (cores iOS, títulos grandes, barra de abas) + Biblioteca, Estatísticas, Ajustes e Leitor redesenhados no Compose
 - [~] Publicar na Google Play {#android-publish}
   by: claude
-  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). PRs #21 e #23 no master desde 2026-12-06. Falta: subir o AAB 1.0.1 (2) refeito com BouncyCastle 1.87 e enviar para produção (todos os países menos a China, 100%)
+  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). PRs #21 e #23 no master desde 2026-12-06. 1.0.1 (2) enviado para revisão de produção em 2026-12-06 (lançamento completo, 176 países + resto do mundo, sem a China; publicação gerenciada desligada: entra na loja ao ser aprovado). Falta: aprovação do Google; depois vincular a loja no AdMob
   - [x] Preparar ícone, imagem de destaque, capturas e textos da ficha (en/pt/es) {#android-store-assets}
     by: claude
     tech: android/store/ (listing.md, icon-512.png, feature-1024x500-{pt,en,es}.png, screenshots/phone-{pt,en,es}/)
