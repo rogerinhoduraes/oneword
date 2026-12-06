@@ -171,7 +171,7 @@ private fun ProgressBar(index: Int, total: Int, onSeek: (Float) -> Unit) {
             onValueChangeFinished = { dragging = false; onSeek(dragValue) },
         )
         Text(
-            stringResource(R.string.reader_position, index.coerceAtMost(total), total),
+            stringResource(R.string.reader_position, (index + 1).coerceAtMost(total), total),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

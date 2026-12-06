@@ -26,16 +26,14 @@ links: [chrome, site]
   by: claude
 - [x] Importar TXT, EPUB, PDF e artigos da web {#android-import}
   by: claude
-  tech: jsoup (EPUB/HTML), pdfbox-android (PDF), só HTTPS
-  nota: web testado no emulador; EPUB por teste unitário; PDF ainda não testado com arquivo real
+  tech: jsoup (EPUB/HTML), pdfbox-android (PDF), só HTTPS; PDF, EPUB, TXT e web testados no emulador
 - [x] Receber textos e links de outros apps e da extensão do Chrome (`oneword://`), pedindo confirmação antes de baixar um link {#android-intake}
   by: claude
 - [x] Mostrar estatísticas de leitura (palavras, sessões, velocidade média, sequência de dias) {#android-stats}
   by: claude
 - [ ] Mostrar anúncios só depois do consentimento e vender a remoção dos anúncios com o preço da Play Store {#android-monetize}
   from: agent
-  tech: UMP antes de inicializar o AdMob; banner rotulado "Anúncio"; produto com.oneword.removeads; IDs de teste até o dono criar o app Android no AdMob
-  nota: código pronto e banner de teste aparecendo no emulador; compra e formulário de consentimento real só dá para conferir com o app criado no Play Console e no AdMob
+  tech: UMP antes de inicializar o AdMob; banner rotulado "Anúncio"; produto com.oneword.removeads; IDs de teste até o dono criar o app Android no AdMob. Código pronto e banner de teste aparecendo no emulador; compra e formulário de consentimento real só dá para conferir com o app criado no Play Console e no AdMob
 - [x] Traduzir o app para português, inglês e espanhol {#android-i18n}
   by: claude
 - [ ] Deixar o app pronto para a conformidade antes de publicar {#android-compliance}

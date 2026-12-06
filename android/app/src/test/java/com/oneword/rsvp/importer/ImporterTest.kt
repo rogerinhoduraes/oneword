@@ -51,6 +51,18 @@ class ImporterTest {
         expectReason(ImportException.Reason.CORRUPT) { EpubParser.parse(ByteArrayInputStream(zip("a.txt" to "x")), "f") }
     }
 
+    @Test fun zipBombIsRejected() {
+        // ~100 MB de zeros comprimidos em poucos KB: precisa parar no limite de 80 MB.
+        val out = ByteArrayOutputStream()
+        ZipOutputStream(out).use { z ->
+            z.putNextEntry(ZipEntry("bomba.xhtml"))
+            val zeros = ByteArray(1024 * 1024)
+            repeat(100) { z.write(zeros) }
+            z.closeEntry()
+        }
+        expectReason(ImportException.Reason.TOO_LARGE) { EpubParser.parse(ByteArrayInputStream(out.toByteArray()), "f") }
+    }
+
     @Test fun notAZipIsCorrupt() {
         expectReason(ImportException.Reason.CORRUPT) { EpubParser.parse(ByteArrayInputStream("texto".toByteArray()), "f") }
     }

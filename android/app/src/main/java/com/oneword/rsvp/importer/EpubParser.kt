@@ -44,10 +44,17 @@ object EpubParser {
                     val entry = zip.nextEntry ?: break
                     if (entry.isDirectory) continue
                     if (files.size >= MAX_ENTRIES) throw ImportException(ImportException.Reason.TOO_LARGE)
-                    val bytes = zip.readBytes()
-                    total += bytes.size
-                    if (total > MAX_TOTAL_BYTES) throw ImportException(ImportException.Reason.TOO_LARGE)
-                    files[entry.name.trimStart('/')] = bytes
+                    // Lê em blocos e para assim que passa do limite, sem descompactar a entrada inteira antes.
+                    val out = java.io.ByteArrayOutputStream()
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = zip.read(buffer)
+                        if (n < 0) break
+                        total += n
+                        if (total > MAX_TOTAL_BYTES) throw ImportException(ImportException.Reason.TOO_LARGE)
+                        out.write(buffer, 0, n)
+                    }
+                    files[entry.name.trimStart('/')] = out.toByteArray()
                 }
             }
         } catch (e: ImportException) {
