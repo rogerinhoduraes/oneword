@@ -44,13 +44,16 @@ links: [chrome, site]
   tech: itens 4, 7, 10–12, 15, 17, 22, 25–27, 29, 32, 36–38, 40 do checklist — sem tráfego HTTP aberto, deep link validado, política de privacidade cobrindo o Android, formulário "Segurança dos dados" da Play, licenças das bibliotecas na tela, chave de assinatura fora do repositório, rodada Android no docs/CONFORMIDADE.md
   - [x] Rodar a conformidade completa do Android {#android-compliance-round}
     by: claude
-    tech: docs/CONFORMIDADE.md 2026-12-06: ✅19 ⚠️6 ❌0; recomendados antes do envio: BouncyCastle 1.72→1.87 (#10) e merge do PR #21 (#11)
+    tech: docs/CONFORMIDADE.md 2026-12-06: ✅20 ⚠️5 ❌0 (após o BouncyCastle); falta só o merge do PR #21 (#11, #25)
+  - [x] Trocar a biblioteca de criptografia do leitor de PDF por uma versão sem falhas conhecidas {#android-bouncycastle}
+    by: claude
+    tech: restrição no Gradle força BouncyCastle 1.87 (pdfbox-android trazia 1.72 com CVEs); PDF cifrado testado no build de release com R8 (9cb171a)
 - [x] Deixar o app Android com a mesma cara do iPhone {#android-look}
   by: claude
   tech: tema (cores iOS, títulos grandes, barra de abas) + Biblioteca, Estatísticas, Ajustes e Leitor redesenhados no Compose
 - [~] Publicar na Google Play {#android-publish}
   by: claude
-  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: publicar a política com a seção do Android, conformidade completa, merge do PR #23, envio para produção
+  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: merge dos PRs #21 (política) e #23, subir o AAB 1.0.1 (2) refeito com BouncyCastle 1.87 e enviar para produção
   - [x] Preparar ícone, imagem de destaque, capturas e textos da ficha (en/pt/es) {#android-store-assets}
     by: claude
     tech: android/store/ (listing.md, icon-512.png, feature-1024x500-{pt,en,es}.png, screenshots/phone-{pt,en,es}/)
@@ -69,7 +72,7 @@ links: [chrome, site]
     tech: contato rogerio.duraes@gmail.com + site; IARC: Livre (ClassInd/ESRB), PEGI 3, 3+ no resto do mundo
   - [~] Acrescentar o Android à política de privacidade e publicar {#android-privacy-policy}
     by: claude
-    tech: commits 64d5703 e c4fcef5 no PR #21 (fix/conformidade-20261206), enviados; vai ao ar no merge do PR #21
+    tech: commits 64d5703, c4fcef5 e 8e9e809 (backup do sistema, arrependimento de 7 dias) no PR #21 (fix/conformidade-20261206), enviados; vai ao ar no merge do PR #21
 
 ## Enviar artigos pelo Chrome {#chrome}
 tech: extensão Manifest V3
