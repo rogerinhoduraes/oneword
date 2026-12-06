@@ -31,7 +31,9 @@ export async function extractPDFTextFromBuffer(buffer, onProgress = null) {
 
   const loadingTask = window.pdfjsLib.getDocument({
     data: new Uint8Array(buffer),
-    cMapPacked: true
+    cMapPacked: true,
+    // Mitiga a CVE-2024-4367 (pdf.js < 4.2.67): fontes do PDF não viram código.
+    isEvalSupported: false
   });
 
   const pdf = await loadingTask.promise;
