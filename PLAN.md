@@ -33,7 +33,7 @@ links: [chrome, site]
   by: claude
 - [ ] Mostrar anúncios só depois do consentimento e vender a remoção dos anúncios com o preço da Play Store {#android-monetize}
   from: agent
-  tech: UMP antes de inicializar o AdMob; banner rotulado "Anúncio"; produto com.oneword.removeads; IDs de teste até o dono criar o app Android no AdMob. Código pronto e banner de teste aparecendo no emulador; compra e formulário de consentimento real só dá para conferir com o app criado no Play Console e no AdMob
+  tech: UMP antes de inicializar o AdMob; banner rotulado "Anúncio"; produto com.oneword.removeads; IDs reais do AdMob no build de release; produto ativo na Play (opção "buy", compatível com versões anteriores). Falta testar a compra com um testador de licença e publicar a mensagem UMP cobrindo o Android
 - [x] Traduzir o app para português, inglês e espanhol {#android-i18n}
   by: claude
 - [ ] Deixar o app pronto para a conformidade antes de publicar {#android-compliance}
@@ -41,7 +41,7 @@ links: [chrome, site]
   tech: itens 4, 7, 10–12, 15, 17, 22, 25–27, 29, 32, 36–38, 40 do checklist — sem tráfego HTTP aberto, deep link validado, política de privacidade cobrindo o Android, formulário "Segurança dos dados" da Play, licenças das bibliotecas na tela, chave de assinatura fora do repositório, rodada Android no docs/CONFORMIDADE.md
 - [~] Publicar na Google Play {#android-publish}
   by: claude
-  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Falta: produto com.oneword.removeads, ficha da loja, conteúdo do app (privacidade, anúncios, classificação, segurança dos dados), mensagem UMP do AdMob cobrindo o Android, produção
+  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: ficha da loja, conteúdo do app (privacidade, anúncios, classificação, segurança dos dados), mensagem UMP do AdMob cobrindo o Android, produção
 
 ## Enviar artigos pelo Chrome {#chrome}
 tech: extensão Manifest V3
