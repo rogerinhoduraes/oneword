@@ -39,8 +39,8 @@ links: [chrome, site]
 - [ ] Deixar o app pronto para a conformidade antes de publicar {#android-compliance}
   from: agent
   tech: itens 4, 7, 10–12, 15, 17, 22, 25–27, 29, 32, 36–38, 40 do checklist — sem tráfego HTTP aberto, deep link validado, política de privacidade cobrindo o Android, formulário "Segurança dos dados" da Play, licenças das bibliotecas na tela, chave de assinatura fora do repositório, rodada Android no docs/CONFORMIDADE.md
-- [ ] Publicar na Google Play {#android-publish}
-  from: roadmap
+- [~] Publicar na Google Play {#android-publish}
+  by: claude
   tech: conta Play (US$ 25), app no AdMob para Android, chave de upload, ficha da loja, teste fechado exigido para contas novas
 
 ## Enviar artigos pelo Chrome {#chrome}
@@ -60,3 +60,4 @@ links: [ios, android]
 ## decisions
 - 2026-12-06 — Android como app nativo em Kotlin + Jetpack Compose, numa pasta `android/` no mesmo repositório. Alternativa descartada: empacotar o leitor web do `oneword-cloud` (TWA), porque AdMob e Play Billing não funcionam num app web empacotado. Escopo da primeira versão: leitor, biblioteca, importação (TXT/EPUB/PDF/web), compartilhamento e `oneword://`, estatísticas, anúncios com consentimento, compra para remover anúncios, 3 idiomas. Fica para depois: OCR por câmera (ML Kit), narração, tradução, flashcards e resumos.
 - 2026-12-06 — Componente novo "Ler no Android": já tem tarefas próprias, arquivos que nenhum outro componente cobre (`android/**`) e remover mudaria o produto.
+- 2026-12-06 — Publicação na Google Play pela conta de desenvolvedor da Novo Consultoria, pacote permanente `com.oneword.rsvp`. A Novo Consultoria passa a ser controladora dos dados e vendedora identificada (política de privacidade e ficha da loja). Primeiro envio vai para teste interno; a chave de upload fica fora do repositório.
