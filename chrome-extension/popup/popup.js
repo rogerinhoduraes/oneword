@@ -331,7 +331,17 @@ function setupEventListeners() {
         const textSample = (currentArticle.text || "").slice(0, 300);
         targetUrl = `oneword://read?text=${encodeURIComponent(textSample)}&title=${encodeURIComponent(currentArticle.title || "Artigo")}`;
       }
-      dom.qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
+      // Gerado localmente (lib/qrcode.js): a URL e o texto não saem do navegador.
+      try {
+        const qr = window.qrcode(0, "L");
+        qr.addData(targetUrl);
+        qr.make();
+        const cellSize = Math.max(2, Math.floor(320 / qr.getModuleCount()));
+        dom.qrCodeImg.src = qr.createDataURL(cellSize, 0);
+      } catch (err) {
+        console.error("[OneWord] Falha ao gerar QR Code:", err);
+        return;
+      }
       dom.qrCodeModal.classList.remove("hidden");
     });
   }
