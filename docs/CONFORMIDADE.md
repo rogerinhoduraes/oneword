@@ -21,7 +21,7 @@ Perfil: app Android (leitor RSVP), sem login, sem servidor próprio; textos, pro
 | 14 | Finalidades documentadas | ✅ | MÉDIA | `android/store/declaracoes.md` + formulário de segurança dos dados da Play + tabela da política | — |
 | 15 | Gestão de consentimento | ✅ | MÉDIA | UMP antes de iniciar o AdMob (`monetization/AdsManager.kt:30-57`); "Opções de privacidade dos anúncios" nos Ajustes; mensagem "OneWord - GDPR" publicada no AdMob com "Não consentir" | — |
 | 16 | Política de cookies | N/A | MÉDIA | App nativo, sem cookies próprios | — |
-| 17 | Direitos dos titulares | ✅ | MÉDIA | Canal rogerio.duraes@gmail.com, resposta em até 15 dias (política, §7) | — |
+| 17 | Direitos dos titulares | ✅ | MÉDIA | Canal rogerinho.duraes@gmail.com, resposta em até 15 dias (política, §7) | — |
 | 18 | Exclusão de dados | N/A | ALTA | Sem conta; apagar no app ou desinstalar remove os dados | — |
 | 19 | Retenção de dados | ✅ | MÉDIA | Dados no aparelho até o usuário apagar; mensagens de contato até 12 meses após a resposta (política, §6) | — |
 | 20 | Contratos com operadores | 👁 | MÉDIA | Operadores: Google (AdMob, UMP, Play Billing). Contas AdMob e Play ativas, com os termos do Google aceitos | Dono confirma no AdMob os termos de proteção de dados do Google |

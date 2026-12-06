@@ -69,7 +69,7 @@ links: [chrome, site]
     tech: segurança dos dados marca os dados do AdMob como coletados e compartilhados, como diz a página do Google para o SDK
   - [x] Informar o e-mail de contato e responder a classificação etária (IARC) {#android-contact-iarc}
     by: claude
-    tech: contato rogerio.duraes@gmail.com + site; IARC: Livre (ClassInd/ESRB), PEGI 3, 3+ no resto do mundo
+    tech: contato rogerinho.duraes@gmail.com + site; IARC: Livre (ClassInd/ESRB), PEGI 3, 3+ no resto do mundo
   - [x] Acrescentar o Android à política de privacidade e publicar {#android-privacy-policy}
     by: claude
     tech: commits 64d5703, c4fcef5 e 8e9e809 (backup do sistema, arrependimento de 7 dias) no PR #21 (fix/conformidade-20261206), no ar desde o merge do PR #21 (6737f8d, 2026-12-06)
