@@ -11,6 +11,9 @@ links: [chrome, site]
   by: claude
 - [x] Enviar a versão 1.0.3 com a nova classificação etária respondida {#ios-103}
   by: claude
+- [x] Cobrir o app iOS com a mensagem de consentimento europeia do AdMob e corrigir a política de privacidade dele no AdMob {#ios-admob-consent}
+  by: claude
+  tech: mensagem "OneWord - GDPR" agora cobre Android e iOS; URL do iOS no AdMob trocada de uaifi-site para oneword/privacy.html
 
 ## Ler no Android {#android}
 tech: app nativo Kotlin + Jetpack Compose (AGP 9, Kotlin embutido), Room, AdMob + UMP, Play Billing
