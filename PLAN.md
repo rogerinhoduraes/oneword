@@ -39,6 +39,10 @@ links: [chrome, site]
 - [ ] Deixar o app pronto para a conformidade antes de publicar {#android-compliance}
   from: agent
   tech: itens 4, 7, 10–12, 15, 17, 22, 25–27, 29, 32, 36–38, 40 do checklist — sem tráfego HTTP aberto, deep link validado, política de privacidade cobrindo o Android, formulário "Segurança dos dados" da Play, licenças das bibliotecas na tela, chave de assinatura fora do repositório, rodada Android no docs/CONFORMIDADE.md
+- [~] Deixar o app Android com a mesma cara do iPhone {#android-look}
+  by: claude
+  from: agent
+  tech: tema (cores iOS, títulos grandes, barra de abas) + Biblioteca, Estatísticas, Ajustes e Leitor redesenhados no Compose
 - [~] Publicar na Google Play {#android-publish}
   by: claude
   tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). Falta: ficha da loja, conteúdo do app (privacidade, anúncios, classificação, segurança dos dados), mensagem UMP do AdMob cobrindo o Android, produção
@@ -58,6 +62,7 @@ files: [docs/**]
 links: [ios, android]
 
 ## decisions
+- 2026-12-06 — Visual do Android passa a seguir o do app iOS (azul do sistema, fundo cinza-claro com cartões brancos, lista agrupada, títulos grandes), a pedido do dono que achou o padrão Material ruim. Só tema e telas mudam; spec em `docs/superpowers/specs/2026-12-06-android-visual-ios-design.md`.
 - 2026-12-06 — Android como app nativo em Kotlin + Jetpack Compose, numa pasta `android/` no mesmo repositório. Alternativa descartada: empacotar o leitor web do `oneword-cloud` (TWA), porque AdMob e Play Billing não funcionam num app web empacotado. Escopo da primeira versão: leitor, biblioteca, importação (TXT/EPUB/PDF/web), compartilhamento e `oneword://`, estatísticas, anúncios com consentimento, compra para remover anúncios, 3 idiomas. Fica para depois: OCR por câmera (ML Kit), narração, tradução, flashcards e resumos.
 - 2026-12-06 — Componente novo "Ler no Android": já tem tarefas próprias, arquivos que nenhum outro componente cobre (`android/**`) e remover mudaria o produto.
 - 2026-12-06 — Publicação na Google Play pela conta de desenvolvedor da Novo Consultoria, pacote permanente `com.oneword.rsvp`. A Novo Consultoria passa a ser controladora dos dados e vendedora identificada (política de privacidade e ficha da loja). Primeiro envio vai para teste interno; a chave de upload fica fora do repositório.
