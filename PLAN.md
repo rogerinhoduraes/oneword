@@ -41,7 +41,7 @@ links: [chrome, site]
   tech: itens 4, 7, 10–12, 15, 17, 22, 25–27, 29, 32, 36–38, 40 do checklist — sem tráfego HTTP aberto, deep link validado, política de privacidade cobrindo o Android, formulário "Segurança dos dados" da Play, licenças das bibliotecas na tela, chave de assinatura fora do repositório, rodada Android no docs/CONFORMIDADE.md
 - [~] Publicar na Google Play {#android-publish}
   by: claude
-  tech: conta Play (US$ 25), app no AdMob para Android, chave de upload, ficha da loja, teste fechado exigido para contas novas
+  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Falta: produto com.oneword.removeads, ficha da loja, conteúdo do app (privacidade, anúncios, classificação, segurança dos dados), mensagem UMP do AdMob cobrindo o Android, produção
 
 ## Enviar artigos pelo Chrome {#chrome}
 tech: extensão Manifest V3
