@@ -47,8 +47,9 @@
     <string name="forward_10">Forward 10 words</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
+    <string name="slower">Slower</string>
+    <string name="faster">Faster</string>
     <string name="reader_position">Word %1$d of %2$d</string>
-    <string name="wpm_value">%1$d words per minute</string>
 
     <string name="stat_words">Words read</string>
     <string name="stat_avg_wpm">Average speed (wpm)</string>

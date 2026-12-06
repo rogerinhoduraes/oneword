@@ -15,22 +15,25 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import com.oneword.rsvp.ui.components.IosSlider
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.FastRewind
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -59,7 +62,6 @@ import com.oneword.rsvp.core.Orp
 import com.oneword.rsvp.core.RsvpConfig
 import com.oneword.rsvp.ui.theme.FocalRed
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReaderScreen(container: AppContainer, documentId: Long, onBack: () -> Unit) {
     val vm = viewModel(key = "reader-$documentId") { ReaderViewModel(container, documentId) }
@@ -75,18 +77,27 @@ fun ReaderScreen(container: AppContainer, documentId: Long, onBack: () -> Unit) 
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { vm.pause() }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = { Text(ui.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
-                },
-            )
+            Box(Modifier.fillMaxWidth().statusBarsPadding().height(52.dp), contentAlignment = Alignment.Center) {
+                IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBackIos,
+                        contentDescription = stringResource(R.string.back),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                Text(
+                    ui.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 56.dp),
+                )
+            }
         },
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().padding(horizontal = 16.dp)) {
+        Column(Modifier.padding(padding).fillMaxSize().padding(horizontal = 20.dp)) {
             Box(
                 Modifier
                     .weight(1f)
@@ -105,33 +116,34 @@ fun ReaderScreen(container: AppContainer, documentId: Long, onBack: () -> Unit) 
             ProgressBar(ui.index, ui.total, onSeek = vm::seekTo)
 
             Row(
-                Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                Modifier.fillMaxWidth().padding(vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val tint = MaterialTheme.colorScheme.onSurface
                 IconButton(onClick = vm::previousSentence) {
-                    Icon(Icons.Filled.SkipPrevious, contentDescription = stringResource(R.string.previous_sentence))
+                    Icon(Icons.Filled.SkipPrevious, contentDescription = stringResource(R.string.previous_sentence), tint = tint)
                 }
                 IconButton(onClick = vm::stepBack) {
-                    Icon(Icons.Filled.FastRewind, contentDescription = stringResource(R.string.back_10))
+                    Icon(Icons.Filled.FastRewind, contentDescription = stringResource(R.string.back_10), tint = tint)
                 }
-                FilledIconButton(onClick = vm::togglePlay, modifier = Modifier.size(64.dp)) {
+                FilledIconButton(onClick = vm::togglePlay, modifier = Modifier.size(72.dp), shape = CircleShape) {
                     Icon(
                         if (ui.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                         contentDescription = stringResource(if (ui.playing) R.string.pause else R.string.play),
-                        modifier = Modifier.size(36.dp),
+                        modifier = Modifier.size(38.dp),
                     )
                 }
                 IconButton(onClick = vm::stepForward) {
-                    Icon(Icons.Filled.FastForward, contentDescription = stringResource(R.string.forward_10))
+                    Icon(Icons.Filled.FastForward, contentDescription = stringResource(R.string.forward_10), tint = tint)
                 }
                 IconButton(onClick = vm::nextSentence) {
-                    Icon(Icons.Filled.SkipNext, contentDescription = stringResource(R.string.next_sentence))
+                    Icon(Icons.Filled.SkipNext, contentDescription = stringResource(R.string.next_sentence), tint = tint)
                 }
             }
 
-            WpmSlider(settings.wpm, onChange = vm::setWpm)
-            Spacer(Modifier.height(12.dp))
+            WpmChip(settings.wpm, onChange = vm::setWpm, modifier = Modifier.align(Alignment.CenterHorizontally))
+            Spacer(Modifier.height(20.dp))
         }
     }
 }
@@ -164,30 +176,45 @@ private fun ProgressBar(index: Int, total: Int, onSeek: (Float) -> Unit) {
     var dragging by remember { mutableStateOf(false) }
     var dragValue by remember { mutableFloatStateOf(0f) }
     val value = if (dragging) dragValue else if (total > 0) index.toFloat() / total else 0f
+    val secondary = MaterialTheme.colorScheme.onSurfaceVariant
     Column {
-        Slider(
+        IosSlider(
             value = value,
             onValueChange = { dragging = true; dragValue = it },
             onValueChangeFinished = { dragging = false; onSeek(dragValue) },
         )
-        Text(
-            stringResource(R.string.reader_position, (index + 1).coerceAtMost(total), total),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Row(Modifier.fillMaxWidth()) {
+            Text(
+                stringResource(R.string.reader_position, (index + 1).coerceAtMost(total), total),
+                style = MaterialTheme.typography.labelSmall,
+                color = secondary,
+                modifier = Modifier.weight(1f),
+            )
+            Text("${(value * 100).toInt()}%", style = MaterialTheme.typography.labelSmall, color = secondary)
+        }
     }
 }
 
+/** Velocidade num chip: − 300 ppm +, em passos de 25. */
 @Composable
-private fun WpmSlider(wpm: Int, onChange: (Int) -> Unit) {
-    var local by remember(wpm) { mutableFloatStateOf(wpm.toFloat()) }
-    Column {
-        Text(stringResource(R.string.wpm_value, local.toInt()), style = MaterialTheme.typography.labelLarge)
-        Slider(
-            value = local,
-            onValueChange = { local = (it / 25).toInt() * 25f },
-            onValueChangeFinished = { onChange(local.toInt()) },
-            valueRange = RsvpConfig.MIN_WPM.toFloat()..RsvpConfig.MAX_WPM.toFloat(),
+private fun WpmChip(wpm: Int, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
+    fun clamp(v: Int) = v.coerceIn(RsvpConfig.MIN_WPM, RsvpConfig.MAX_WPM)
+    Row(
+        modifier.clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = { onChange(clamp(wpm - 25)) }, enabled = wpm > RsvpConfig.MIN_WPM) {
+            Icon(Icons.Filled.Remove, contentDescription = stringResource(R.string.slower), tint = MaterialTheme.colorScheme.primary)
+        }
+        Text(
+            stringResource(R.string.wpm_short, wpm),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.width(96.dp),
+            textAlign = TextAlign.Center,
         )
+        IconButton(onClick = { onChange(clamp(wpm + 25)) }, enabled = wpm < RsvpConfig.MAX_WPM) {
+            Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.faster), tint = MaterialTheme.colorScheme.primary)
+        }
     }
 }

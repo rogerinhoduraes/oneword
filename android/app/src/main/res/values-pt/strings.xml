@@ -46,8 +46,9 @@
     <string name="forward_10">Avançar 10 palavras</string>
     <string name="play">Ler</string>
     <string name="pause">Pausar</string>
+    <string name="slower">Mais devagar</string>
+    <string name="faster">Mais rápido</string>
     <string name="reader_position">Palavra %1$d de %2$d</string>
-    <string name="wpm_value">%1$d palavras por minuto</string>
 
     <string name="stat_words">Palavras lidas</string>
     <string name="stat_avg_wpm">Velocidade média (ppm)</string>

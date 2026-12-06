@@ -26,6 +26,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.draw.shadow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -178,6 +182,14 @@ fun IosSlider(
     val thumb = 26.dp
     BoxWithConstraints(
         modifier.fillMaxWidth().height(44.dp)
+            .semantics {
+                progressBarRangeInfo = ProgressBarRangeInfo(value, valueRange)
+                setProgress { target ->
+                    latestChange(target.coerceIn(valueRange.start, valueRange.endInclusive))
+                    latestFinish?.invoke()
+                    true
+                }
+            }
             .pointerInput(valueRange) {
                 val half = thumb.toPx() / 2
                 fun valueAt(x: Float): Float {
