@@ -57,6 +57,10 @@
     <string name="stat_sessions">Sessions</string>
     <string name="stat_streak">Reading streak</string>
     <string name="stat_saved_note">Time saved compares your reading with a typical pace of %1$d words per minute.</string>
+    <string name="stat_last_7_days">Last 7 days</string>
+    <string name="stat_recent">Recent reading</string>
+    <string name="stat_no_sessions">Read something in OneWord to see your sessions here.</string>
+    <string name="session_meta">%1$d words · %2$d wpm</string>
     <string name="minutes_value">%1$d min</string>
     <string name="hours_minutes_value">%1$d h %2$d min</string>
     <plurals name="days">

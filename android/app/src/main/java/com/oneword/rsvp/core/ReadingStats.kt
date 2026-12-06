@@ -17,6 +17,9 @@ data class StatsSummary(
     val timeSavedSeconds: Double,
 )
 
+/** Palavras lidas num dia, para o gráfico. */
+data class DayTotal(val date: LocalDate, val words: Int)
+
 object ReadingStats {
     const val BASELINE_WPM = 200
 
@@ -44,5 +47,14 @@ object ReadingStats {
             day = day.minusDays(1)
         }
         return count
+    }
+
+    /** Exatamente [days] dias terminando hoje, do mais antigo ao mais novo; dias sem leitura valem 0. */
+    fun lastDays(sessions: List<SessionRecord>, today: LocalDate, zone: ZoneId, days: Int = 7): List<DayTotal> {
+        val byDay = sessions.groupBy { it.startedAt.atZone(zone).toLocalDate() }
+        return (days - 1 downTo 0).map { back ->
+            val date = today.minusDays(back.toLong())
+            DayTotal(date, byDay[date].orEmpty().sumOf { it.wordsRead })
+        }
     }
 }

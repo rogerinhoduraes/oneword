@@ -56,6 +56,10 @@
     <string name="stat_sessions">Sessões</string>
     <string name="stat_streak">Sequência de leitura</string>
     <string name="stat_saved_note">O tempo economizado compara sua leitura com um ritmo comum de %1$d palavras por minuto.</string>
+    <string name="stat_last_7_days">Últimos 7 dias</string>
+    <string name="stat_recent">Últimas leituras</string>
+    <string name="stat_no_sessions">Leia algo no OneWord para ver suas sessões aqui.</string>
+    <string name="session_meta">%1$d palavras · %2$d ppm</string>
     <string name="minutes_value">%1$d min</string>
     <string name="hours_minutes_value">%1$d h %2$d min</string>
     <plurals name="days">

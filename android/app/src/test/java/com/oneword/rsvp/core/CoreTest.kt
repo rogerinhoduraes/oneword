@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.ZoneOffset
 
 /** Mesmos casos de `OneWordTests.swift`, para o Android ler igual ao iPhone. */
@@ -135,5 +136,28 @@ class CoreTest {
     @Test fun sharedUrlOnlyWhenTextIsJustALink() {
         assertEquals("https://exemplo.com/x", DeepLink.sharedUrl("  https://exemplo.com/x \n"))
         assertEquals(null, DeepLink.sharedUrl("veja isto https://exemplo.com/x"))
+    }
+
+    @Test
+    fun lastDaysFillsGapsOldestFirst() {
+        val zone = ZoneId.of("UTC")
+        val today = LocalDate.of(2026, 12, 6)
+        val s = listOf(
+            SessionRecord(today.atStartOfDay(zone).toInstant().plusSeconds(60), 60.0, 100),
+            SessionRecord(today.atStartOfDay(zone).toInstant().plusSeconds(120), 60.0, 50),
+            SessionRecord(today.minusDays(2).atStartOfDay(zone).toInstant(), 60.0, 30),
+            SessionRecord(today.minusDays(9).atStartOfDay(zone).toInstant(), 60.0, 999),
+        )
+        val days = ReadingStats.lastDays(s, today, zone)
+        assertEquals(7, days.size)
+        assertEquals(today.minusDays(6), days.first().date)
+        assertEquals(listOf(0, 0, 0, 0, 30, 0, 150), days.map { it.words })
+    }
+
+    @Test
+    fun lastDaysEmpty() {
+        val days = ReadingStats.lastDays(emptyList(), LocalDate.of(2026, 12, 6), ZoneId.of("UTC"))
+        assertEquals(7, days.size)
+        assertTrue(days.all { it.words == 0 })
     }
 }
