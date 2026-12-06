@@ -208,16 +208,8 @@ public struct OneWordApp: App {
                     if PurchaseManager.isPurchaseEnabled { await PurchaseManager.shared.prepare() }
                     await AdConsentManager.shared.start()
                 }
-                .onOpenURL { url in
-                    Task { @MainActor in
-                        do {
-                            if let document = try await DeepLinkManager.shared.handle(url: url, context: sharedModelContainer.mainContext) {
-                                self.deepLinkDocument = document
-                            }
-                        } catch {
-                            print("[OneWord DeepLink] Erro ao processar URL \(url): \(error.localizedDescription)")
-                        }
-                    }
+                .handlesOneWordDeepLinks(context: sharedModelContainer.mainContext) { document in
+                    self.deepLinkDocument = document
                 }
         }
         .modelContainer(sharedModelContainer)

@@ -538,6 +538,7 @@ body {
   border-radius: 8px;
   background: white;
   padding: 6px;
+  image-rendering: pixelated;
 }
 
 .qr-desc {

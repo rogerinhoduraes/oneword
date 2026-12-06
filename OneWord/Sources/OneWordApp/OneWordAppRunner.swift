@@ -57,16 +57,8 @@ struct OneWordAppRunner: App {
                     }
                     OneWordLocalServer.shared.start(context: sharedModelContainer.mainContext)
                 }
-                .onOpenURL { url in
-                    Task { @MainActor in
-                        do {
-                            if let document = try await DeepLinkManager.shared.handle(url: url, context: sharedModelContainer.mainContext) {
-                                self.deepLinkDocument = document
-                            }
-                        } catch {
-                            print("[OneWord DeepLink] Erro: \(error)")
-                        }
-                    }
+                .handlesOneWordDeepLinks(context: sharedModelContainer.mainContext) { document in
+                    self.deepLinkDocument = document
                 }
         }
         .modelContainer(sharedModelContainer)
