@@ -132,6 +132,14 @@ dependencies {
     implementation(libs.billing.ktx)
     implementation(libs.jsoup)
     implementation(libs.pdfbox.android)
+    // O pdfbox-android traz BouncyCastle 1.72, com CVEs conhecidos (docs/CONFORMIDADE.md #10).
+    constraints {
+        listOf("bcprov", "bcpkix", "bcutil").forEach { artifact ->
+            implementation("org.bouncycastle:$artifact-jdk15to18:1.87") {
+                because("corrige CVE-2024-29857, CVE-2023-33202, CVE-2025-8916 e outros da 1.72")
+            }
+        }
+    }
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

@@ -14,7 +14,7 @@ Perfil: app Android (leitor RSVP), sem login, sem servidor próprio; textos, pro
 | 7 | XSS / CSRF | ✅ | ALTA | Sem WebView; HTML importado vira texto puro (`importer/HtmlText.kt`); URL limitada a http(s) (`DeepLink.safeWebUrl`), 15 s e 5 MB (`WebArticleExtractor.kt:13-24`); link `oneword://open` pede confirmação (`core/DeepLink.kt`) | — |
 | 8 | Rate limiting | N/A | ALTA | Sem API ou formulário próprio | — |
 | 9 | Proteção de APIs | N/A | ALTA | Sem API própria; o ID do app AdMob é público por desenho | — |
-| 10 | Auditoria de dependências | ⚠️ | ALTA | OSV 2026-12-06: 0 vulnerabilidades nas 9 dependências diretas principais. Porém o `pdfbox-android` 2.0.27.0 puxa BouncyCastle 1.72 (bcprov/bcpkix/bcutil) com 12 avisos conhecidos (ex.: CVE-2024-29857, CVE-2023-33202, CVE-2025-8916), quase todos de negação de serviço ou canal de tempo, acionáveis só ao abrir um PDF malicioso escolhido pelo usuário. 1.87 sai limpa. Lint de release aponta `TrustAllX509TrustManager` dentro desse mesmo jar (código da biblioteca, não usado nas conexões do app) | Forçar BouncyCastle 1.87 por restrição no Gradle e refazer o AAB (aguarda ok do dono) |
+| 10 | Auditoria de dependências | ✅ | ALTA | OSV 2026-12-06: 0 vulnerabilidades nas 9 dependências diretas principais. O `pdfbox-android` 2.0.27.0 puxava BouncyCastle 1.72 (12 avisos, ex.: CVE-2024-29857, CVE-2023-33202, CVE-2025-8916); restrição no Gradle força 1.87 (`app/build.gradle.kts:135-142`, OSV 0). Conferido no `releaseRuntimeClasspath` (1.72 → 1.87) e no aparelho: build de release com R8 abriu um PDF cifrado (AES-128) sem erro. O lint ainda aponta `TrustAllX509TrustManager` dentro do jar do BouncyCastle (código da biblioteca, não usado nas conexões do app) | Repetir OSV a cada release (#39) |
 | 11 | Política de privacidade | ⚠️ | MÉDIA | Seção do Android, controlador, endereço, e-mail e retenção no PR #21 (`docs/privacy.html`, c4fcef5); link nos Ajustes (`SettingsScreen.kt:144`) e na Play | Vai ao ar no merge do PR #21; acrescentar uma frase sobre o backup do sistema (iCloud/Google) |
 | 12 | Bases legais | ✅ | MÉDIA | Tabela de finalidades e bases do art. 7º na política (marcada [REVISAR COM JURÍDICO]) | Revisão jurídica |
 | 13 | Minimização de dados | N/A | MÉDIA | Sem formulário ou cadastro | — |
@@ -46,7 +46,7 @@ Perfil: app Android (leitor RSVP), sem login, sem servidor próprio; textos, pro
 | 39 | Gestão de vulnerabilidades | ⚠️ | MÉDIA | Sem rotina definida | Repetir a consulta OSV e o lint a cada release |
 | 40 | Auditoria de conformidade | ✅ | BAIXA | Esta rodada | Revisar a cada release ou 6 meses |
 
-Resumo: ✅ 19 · ⚠️ 6 · ❌ 0 · N/A 12 · 👁 3 — Bloqueios de publicação (❌ ALTA): nenhum. Recomendado antes do envio: #10 (BouncyCastle) e #11 (merge do PR #21).
+Resumo: ✅ 20 · ⚠️ 5 · ❌ 0 · N/A 12 · 👁 3 — Bloqueios de publicação (❌ ALTA): nenhum. Recomendado antes do envio: #11 e #25 (merge do PR #21). #10 resolvido em 2026-12-06 (BouncyCastle 1.87).
 
 ## Rodada 2026-12-06 · parcial (Android, redesenho visual)
 Perfil: app Android (leitor RSVP), sem login, textos e histórico só no aparelho, compra única "Remover anúncios" pela Google Play, anúncios AdMob com consentimento UMP, sem IA, sem servidor próprio.
