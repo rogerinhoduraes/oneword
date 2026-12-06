@@ -76,7 +76,7 @@
     <string name="restore_purchase">Restaurar compra</string>
     <string name="ads_removed_thanks">Anuncios eliminados. ¡Gracias por apoyar OneWord!</string>
     <string name="purchase_pending">Pago pendiente. Los anuncios desaparecerán cuando Google Play lo confirme.</string>
-    <string name="purchase_unavailable">La compra solo está disponible con OneWord instalado desde Google Play.</string>
+    <string name="purchase_unavailable">La compra no está disponible ahora. Revisa la conexión; solo funciona con OneWord instalado desde Google Play.</string>
     <string name="settings_about">Acerca de</string>
     <string name="settings_speed">Velocidad de lectura</string>
     <string name="version_label">Versión</string>

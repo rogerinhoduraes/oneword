@@ -26,6 +26,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.oneword.rsvp.ui.theme.CardColor
@@ -180,6 +182,7 @@ fun IosSlider(
     val latestChange by rememberUpdatedState(onValueChange)
     val latestFinish by rememberUpdatedState(onValueChangeFinished)
     val thumb = 26.dp
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     BoxWithConstraints(
         modifier.fillMaxWidth().height(44.dp)
             .semantics {
@@ -190,25 +193,17 @@ fun IosSlider(
                     true
                 }
             }
-            .pointerInput(valueRange) {
+            .pointerInput(valueRange, rtl) {
                 val half = thumb.toPx() / 2
-                fun valueAt(x: Float): Float {
-                    val usable = (size.width - 2 * half).coerceAtLeast(1f)
-                    val f = ((x - half) / usable).coerceIn(0f, 1f)
-                    return valueRange.start + f * span
-                }
+                fun valueAt(x: Float) = sliderValueAt(x, size.width.toFloat(), half, valueRange, rtl)
                 detectTapGestures { offset ->
                     latestChange(valueAt(offset.x))
                     latestFinish?.invoke()
                 }
             }
-            .pointerInput(valueRange) {
+            .pointerInput(valueRange, rtl) {
                 val half = thumb.toPx() / 2
-                fun valueAt(x: Float): Float {
-                    val usable = (size.width - 2 * half).coerceAtLeast(1f)
-                    val f = ((x - half) / usable).coerceIn(0f, 1f)
-                    return valueRange.start + f * span
-                }
+                fun valueAt(x: Float) = sliderValueAt(x, size.width.toFloat(), half, valueRange, rtl)
                 detectHorizontalDragGestures(
                     onDragStart = { latestChange(valueAt(it.x)) },
                     onDragEnd = { latestFinish?.invoke() },
@@ -223,4 +218,18 @@ fun IosSlider(
                 .shadow(3.dp, CircleShape).background(Color.White, CircleShape),
         )
     }
+}
+
+/** Valor do slider no ponto [x] de um trilho de largura [width] recuado [inset] de cada lado; em RTL o início fica à direita. */
+internal fun sliderValueAt(
+    x: Float,
+    width: Float,
+    inset: Float,
+    range: ClosedFloatingPointRange<Float>,
+    rtl: Boolean,
+): Float {
+    val usable = (width - 2 * inset).coerceAtLeast(1f)
+    val f = ((x - inset) / usable).coerceIn(0f, 1f)
+    val fraction = if (rtl) 1f - f else f
+    return range.start + fraction * (range.endInclusive - range.start)
 }
