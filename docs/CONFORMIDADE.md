@@ -15,13 +15,13 @@ Perfil: app Android (leitor RSVP), sem login, sem servidor próprio; textos, pro
 | 8 | Rate limiting | N/A | ALTA | Sem API ou formulário próprio | — |
 | 9 | Proteção de APIs | N/A | ALTA | Sem API própria; o ID do app AdMob é público por desenho | — |
 | 10 | Auditoria de dependências | ✅ | ALTA | OSV 2026-12-06: 0 vulnerabilidades nas 9 dependências diretas principais. O `pdfbox-android` 2.0.27.0 puxava BouncyCastle 1.72 (12 avisos, ex.: CVE-2024-29857, CVE-2023-33202, CVE-2025-8916); restrição no Gradle força 1.87 (`app/build.gradle.kts:135-142`, OSV 0). Conferido no `releaseRuntimeClasspath` (1.72 → 1.87) e no aparelho: build de release com R8 abriu um PDF cifrado (AES-128) sem erro. O lint ainda aponta `TrustAllX509TrustManager` dentro do jar do BouncyCastle (código da biblioteca, não usado nas conexões do app) | Repetir OSV a cada release (#39) |
-| 11 | Política de privacidade | ⚠️ | MÉDIA | Seção do Android, controlador, endereço, e-mail, retenção e backup do sistema (iCloud/Google) no PR #21 (`docs/privacy.html`, c4fcef5 e 8e9e809); link nos Ajustes (`SettingsScreen.kt:144`) e na Play | Vai ao ar no merge do PR #21 |
+| 11 | Política de privacidade | ✅ | MÉDIA | Seção do Android, controlador, endereço, e-mail, retenção e backup do sistema (iCloud/Google) no PR #21 (`docs/privacy.html`, c4fcef5 e 8e9e809); link nos Ajustes (`SettingsScreen.kt:144`) e na Play | — (no ar desde o merge do PR #21, 2026-12-06) |
 | 12 | Bases legais | ✅ | MÉDIA | Tabela de finalidades e bases do art. 7º na política (marcada [REVISAR COM JURÍDICO]) | Revisão jurídica |
 | 13 | Minimização de dados | N/A | MÉDIA | Sem formulário ou cadastro | — |
 | 14 | Finalidades documentadas | ✅ | MÉDIA | `android/store/declaracoes.md` + formulário de segurança dos dados da Play + tabela da política | — |
 | 15 | Gestão de consentimento | ✅ | MÉDIA | UMP antes de iniciar o AdMob (`monetization/AdsManager.kt:30-57`); "Opções de privacidade dos anúncios" nos Ajustes; mensagem "OneWord - GDPR" publicada no AdMob com "Não consentir" | — |
 | 16 | Política de cookies | N/A | MÉDIA | App nativo, sem cookies próprios | — |
-| 17 | Direitos dos titulares | ✅ | MÉDIA | Canal rogerio.duraes@gmail.com, resposta em até 15 dias (política, §7) | — |
+| 17 | Direitos dos titulares | ✅ | MÉDIA | Canal rogerinho.duraes@gmail.com, resposta em até 15 dias (política, §7) | — |
 | 18 | Exclusão de dados | N/A | ALTA | Sem conta; apagar no app ou desinstalar remove os dados | — |
 | 19 | Retenção de dados | ✅ | MÉDIA | Dados no aparelho até o usuário apagar; mensagens de contato até 12 meses após a resposta (política, §6) | — |
 | 20 | Contratos com operadores | 👁 | MÉDIA | Operadores: Google (AdMob, UMP, Play Billing). Contas AdMob e Play ativas, com os termos do Google aceitos | Dono confirma no AdMob os termos de proteção de dados do Google |
@@ -29,7 +29,7 @@ Perfil: app Android (leitor RSVP), sem login, sem servidor próprio; textos, pro
 | 22 | Transparência de preços | ✅ | MÉDIA | Preço local vindo da Play no botão (`SettingsScreen.kt:122`); a Play mostra o total antes de pagar | — |
 | 23 | Cobranças transparentes | ✅ | MÉDIA | Compra única, sem renovação; recibo enviado pela Google Play | — |
 | 24 | Cancelamento de assinaturas | N/A | MÉDIA | Não há assinatura | — |
-| 25 | Política de reembolso | ⚠️ | MÉDIA | Política diz que, em até 7 dias da compra, o reembolso pode ser pedido por e-mail (CDC art. 49): no Android o estorno é feito pelo Google Play; no iPhone, só a Apple estorna e o desenvolvedor ajuda no pedido (8e9e809 no PR #21, marcado [REVISAR COM JURÍDICO]) | Vai ao ar no merge do PR #21 |
+| 25 | Política de reembolso | ✅ | MÉDIA | Política diz que, em até 7 dias da compra, o reembolso pode ser pedido por e-mail (CDC art. 49): no Android o estorno é feito pelo Google Play; no iPhone, só a Apple estorna e o desenvolvedor ajuda no pedido (8e9e809 no PR #21, marcado [REVISAR COM JURÍDICO]) | — (no ar desde o merge do PR #21, 2026-12-06) |
 | 26 | Identificação do fornecedor | ⚠️ | MÉDIA | Razão social, endereço e e-mail na política e na ficha da Play; sem CNPJ (decisão do dono); declaração de status de comerciante na Play pendente (prazo fev/2027) | Incluir CNPJ quando houver; declarar o status de comerciante |
 | 27 | Publicidade transparente | ✅ | MÉDIA | Banner com rótulo "Anúncio"; ficha e Ajustes dizem onde há anúncios; "Contém anúncios" declarado na Play | — |
 | 28 | Depoimentos autênticos | N/A | BAIXA | Não exibe depoimentos | — |
@@ -46,7 +46,7 @@ Perfil: app Android (leitor RSVP), sem login, sem servidor próprio; textos, pro
 | 39 | Gestão de vulnerabilidades | ⚠️ | MÉDIA | Sem rotina definida | Repetir a consulta OSV e o lint a cada release |
 | 40 | Auditoria de conformidade | ✅ | BAIXA | Esta rodada | Revisar a cada release ou 6 meses |
 
-Resumo: ✅ 20 · ⚠️ 5 · ❌ 0 · N/A 12 · 👁 3 — Bloqueios de publicação (❌ ALTA): nenhum. Recomendado antes do envio: #11 e #25 (merge do PR #21). #10 resolvido em 2026-12-06 (BouncyCastle 1.87).
+Resumo: ✅ 22 · ⚠️ 3 · ❌ 0 · N/A 12 · 👁 3 — Bloqueios de publicação (❌ ALTA): nenhum. #11 e #25 resolvidos com o merge do PR #21. #10 resolvido em 2026-12-06 (BouncyCastle 1.87).
 
 ## Rodada 2026-12-06 · parcial (Android, redesenho visual)
 Perfil: app Android (leitor RSVP), sem login, textos e histórico só no aparelho, compra única "Remover anúncios" pela Google Play, anúncios AdMob com consentimento UMP, sem IA, sem servidor próprio.
