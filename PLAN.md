@@ -51,9 +51,16 @@ links: [chrome, site]
 - [x] Deixar o app Android com a mesma cara do iPhone {#android-look}
   by: claude
   tech: tema (cores iOS, títulos grandes, barra de abas) + Biblioteca, Estatísticas, Ajustes e Leitor redesenhados no Compose
-- [~] Publicar na Google Play {#android-publish}
+- [x] Publicar na Google Play {#android-publish}
   by: claude
-  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). PRs #21 e #23 no master desde 2026-12-06. 1.0.1 (2) enviado para revisão de produção em 2026-12-06 (lançamento completo, 176 países + resto do mundo, sem a China; publicação gerenciada desligada: entra na loja ao ser aprovado). Falta: aprovação do Google; depois vincular a loja no AdMob
+  tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). PRs #21 e #23 no master desde 2026-12-06. 1.0.1 (2) enviado para revisão de produção em 2026-12-06 (lançamento completo, 176 países + resto do mundo, sem a China) e aprovado: no ar na Play desde 2026-12-06 (play.google.com/store/apps/details?id=com.oneword.rsvp)
+  - [ ] Vincular a loja da Play ao app no AdMob {#android-admob-store}
+    from: agent
+  - [ ] Testar a compra "Remover anúncios" de ponta a ponta no app publicado {#android-purchase-e2e}
+    from: agent
+  - [ ] Atualizar androidx.fragment e a exibição de ponta a ponta apontadas pela Play {#android-play-recs}
+    from: agent
+    tech: 3 ações recomendadas no painel da versão 2 (1.0.1): androidx.fragment desatualizado, edge-to-edge indisponível para alguns usuários, APIs de edge-to-edge descontinuadas
   - [x] Preparar ícone, imagem de destaque, capturas e textos da ficha (en/pt/es) {#android-store-assets}
     by: claude
     tech: android/store/ (listing.md, icon-512.png, feature-1024x500-{pt,en,es}.png, screenshots/phone-{pt,en,es}/)
