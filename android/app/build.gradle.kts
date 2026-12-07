@@ -33,8 +33,8 @@ android {
         applicationId = "com.oneword.rsvp"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -138,6 +138,13 @@ dependencies {
             implementation("org.bouncycastle:$artifact-jdk15to18:1.87") {
                 because("corrige CVE-2024-29857, CVE-2023-33202, CVE-2025-8916 e outros da 1.72")
             }
+        }
+    }
+
+    // O SDK de anúncios/Play Services traz androidx.fragment 1.1.0 (alerta da Play: SDK desatualizado).
+    constraints {
+        implementation("androidx.fragment:fragment:1.9.1") {
+            because("a Play apontou androidx.fragment desatualizado na versão 1.0.1 (2)")
         }
     }
 
