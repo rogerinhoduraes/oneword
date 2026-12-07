@@ -54,8 +54,9 @@ links: [chrome, site]
 - [x] Publicar na Google Play {#android-publish}
   by: claude
   tech: conta Novo Consultoria (organização, sem teste fechado obrigatório); app criado no Play Console e no AdMob; chave de upload em ~/.oneword-keys; 1.0.0 (1) no teste interno desde 2026-12-06. Produto com.oneword.removeads ativo desde 2026-12-06 (R$ 9,90 / US$ 1,99, demais países convertidos pela Play). PRs #21 e #23 no master desde 2026-12-06. 1.0.1 (2) enviado para revisão de produção em 2026-12-06 (lançamento completo, 176 países + resto do mundo, sem a China) e aprovado: no ar na Play desde 2026-12-06 (play.google.com/store/apps/details?id=com.oneword.rsvp)
-  - [ ] Vincular a loja da Play ao app no AdMob {#android-admob-store}
-    from: agent
+  - [~] Vincular a loja da Play ao app no AdMob {#android-admob-store}
+    by: claude
+    tech: loja vinculada em 2026-12-07 (Google Play, com.oneword.rsvp); verificação do app-ads.txt ainda falha com "site do desenvolvedor não encontrado na ficha", embora a ficha mostre rogerinhoduraes.github.io/oneword/ e rogerinhoduraes.github.io/app-ads.txt esteja correto (pub-4791753177590529). Provável atraso do rastreador com a ficha recém-publicada: repetir "Verificar se há atualizações" no AdMob. Até lá a veiculação fica limitada
   - [ ] Testar a compra "Remover anúncios" de ponta a ponta no app publicado {#android-purchase-e2e}
     from: agent
   - [ ] Atualizar androidx.fragment e a exibição de ponta a ponta apontadas pela Play {#android-play-recs}
