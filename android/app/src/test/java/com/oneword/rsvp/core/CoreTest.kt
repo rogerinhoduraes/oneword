@@ -118,6 +118,24 @@ class CoreTest {
         assertEquals(0, ReadingStats.streak(setOf(today.minusDays(2)), today))
     }
 
+    @Test fun deepLinkRecusaHostLocalOuPrivado() {
+        val recusados = listOf(
+            "http://localhost/x", "https://app.localhost/x", "https://impressora.local/x", "https://api.internal/x",
+            "http://127.0.0.1/x", "http://127.1.2.3:8080/x", "http://10.0.0.5/x", "http://172.16.0.1/x",
+            "http://172.31.255.1/x", "http://192.168.0.1/x", "http://169.254.169.254/x", "http://0.0.0.0/x",
+            "http://[::1]/x", "http://[fc00::1]/x", "http://[fd12:3456::1]/x", "http://[fe80::1]/x",
+            "http://[::ffff:127.0.0.1]/x", "http://2130706433/x", "http://[0:0:0:0:0:ffff:7f00:1]/x", "http://0177.0.0.1/x",
+            "http://0x7f.0.0.1/x", "http://127.1/x", "http://100.64.0.1/x", "http://0.1.2.3/x",
+        )
+        for (u in recusados) {
+            assertEquals(u, null, DeepLink.safeWebUrl(u))
+            assertEquals(u, null, DeepLink.parse("oneword://open?url=" + java.net.URLEncoder.encode(u, "UTF-8")))
+        }
+        assertEquals("https://172.32.0.1/x", DeepLink.safeWebUrl("http://172.32.0.1/x"))
+        assertEquals("https://exemplo.com/x", DeepLink.safeWebUrl("http://exemplo.com/x"))
+        assertEquals("https://[2606:4700::1111]/x", DeepLink.safeWebUrl("https://[2606:4700::1111]/x"))
+    }
+
     @Test fun deepLinks() {
         assertEquals(
             IntakeRequest.ReadText("Título", "olá mundo"),
