@@ -124,7 +124,8 @@ class CoreTest {
             "http://127.0.0.1/x", "http://127.1.2.3:8080/x", "http://10.0.0.5/x", "http://172.16.0.1/x",
             "http://172.31.255.1/x", "http://192.168.0.1/x", "http://169.254.169.254/x", "http://0.0.0.0/x",
             "http://[::1]/x", "http://[fc00::1]/x", "http://[fd12:3456::1]/x", "http://[fe80::1]/x",
-            "http://[::ffff:127.0.0.1]/x", "http://2130706433/x",
+            "http://[::ffff:127.0.0.1]/x", "http://2130706433/x", "http://[0:0:0:0:0:ffff:7f00:1]/x", "http://0177.0.0.1/x",
+            "http://0x7f.0.0.1/x", "http://127.1/x", "http://100.64.0.1/x", "http://0.1.2.3/x",
         )
         for (u in recusados) {
             assertEquals(u, null, DeepLink.safeWebUrl(u))

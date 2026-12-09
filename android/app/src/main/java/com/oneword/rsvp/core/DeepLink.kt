@@ -65,16 +65,27 @@ object DeepLink {
     private fun isLocalHost(rawHost: String): Boolean {
         val host = rawHost.trim('[', ']').trimEnd('.').lowercase()
         if (host == "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return true
-        if (':' in host) { // IPv6 literal: ::1, fc00::/7, fe80::/10, ::ffff:a.b.c.d
-            if (host == "::1" || host == "::") return true
-            val first = host.substringBefore(':').toIntOrNull(16) ?: return host.startsWith("::ffff:")
-            return (first and 0xFE00) == 0xFC00 || (first and 0xFFC0) == 0xFE80
+        if (':' in host) { // IPv6 literal: o parser do Java não consulta DNS e converte ::ffff:a.b.c.d em IPv4
+            val addr = runCatching { java.net.InetAddress.getByName(host) }.getOrNull() ?: return true
+            val b = addr.address
+            return addr.isLoopbackAddress || addr.isAnyLocalAddress || addr.isLinkLocalAddress ||
+                addr.isSiteLocalAddress || addr.isMulticastAddress ||
+                (b.size == 16 && (b[0].toInt() and 0xFE) == 0xFC) || (b.size == 4 && isPrivateV4(b))
         }
-        if (host.all { it.isDigit() }) return true // forma numérica única (ex.: 2130706433), resolvida como IPv4
-        val o = host.split('.').map { it.toIntOrNull() ?: return false }
-        if (o.size != 4) return false
-        return o[0] == 127 || o[0] == 10 || o[0] == 0 && o[1] == 0 && o[2] == 0 && o[3] == 0 ||
-            o[0] == 172 && o[1] in 16..31 || o[0] == 192 && o[1] == 168 || o[0] == 169 && o[1] == 254
+        // Host só de dígitos/hex/pontos é IPv4 (o resolvedor aceita octal, hex e formas curtas): só vale o decimal canônico.
+        if (host.matches(Regex("[0-9a-fx.]+")) && host.any { it.isDigit() }) {
+            val o = host.split('.')
+            if (o.size != 4 || o.any { !it.matches(Regex("0|[1-9][0-9]{0,2}")) || it.toInt() > 255 }) return true
+            return isPrivateV4(ByteArray(4) { o[it].toInt().toByte() })
+        }
+        return false
+    }
+
+    private fun isPrivateV4(b: ByteArray): Boolean {
+        val a = b[0].toInt() and 0xFF
+        val c = b[1].toInt() and 0xFF
+        return a == 0 || a == 127 || a == 10 || a == 172 && c in 16..31 || a == 192 && c == 168 ||
+            a == 169 && c == 254 || a == 100 && c in 64..127
     }
 
     /** Encontra a primeira URL web dentro de um texto compartilhado, se o texto for só um link. */
