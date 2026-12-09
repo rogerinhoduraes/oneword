@@ -95,4 +95,39 @@ class ImporterTest {
         assertTrue(out.size() > 0)
         return out.toByteArray()
     }
+
+    private val html = "<html><body><article><p>Texto do artigo.</p></article></body></html>"
+    private fun hop(location: String?) = WebArticleExtractor.Hop(location) { org.jsoup.Jsoup.parse(html) }
+    private val publicDns = { _: String -> listOf(java.net.InetAddress.getByAddress(byteArrayOf(93.toByte(), 184.toByte(), 216.toByte(), 34))) }
+
+    @Test fun redirectParaIpPrivadoERecusado() {
+        expectReason(ImportException.Reason.INVALID_URL) {
+            WebArticleExtractor.fetch("https://exemplo.com/a", "x", { u -> hop(if (u.contains("exemplo")) "http://192.168.0.1/x" else null) }, publicDns)
+        }
+    }
+
+    @Test fun redirectParaNomeQueResolveParaIpPrivadoERecusado() {
+        val dns = { h: String -> listOf(java.net.InetAddress.getByAddress(if (h == "interno.exemplo.com") byteArrayOf(10, 0, 0, 1) else byteArrayOf(93.toByte(), 184.toByte(), 216.toByte(), 34))) }
+        expectReason(ImportException.Reason.INVALID_URL) {
+            WebArticleExtractor.fetch("https://exemplo.com/a", "x", { u -> hop(if (u.contains("//exemplo")) "https://interno.exemplo.com/" else null) }, dns)
+        }
+    }
+
+    @Test fun redirectPublicoERelativoSaoAceitos() {
+        val visited = mutableListOf<String>()
+        val r = WebArticleExtractor.fetch("https://exemplo.com/a", "x", { u ->
+            visited += u
+            hop(when (u) { "https://exemplo.com/a" -> "/b"; "https://exemplo.com/b" -> "http://outro.com/c"; else -> null })
+        }, publicDns)
+        assertEquals(listOf("https://exemplo.com/a", "https://exemplo.com/b", "https://outro.com/c"), visited)
+        assertEquals("https://outro.com/c", r.sourceUrl)
+    }
+
+    @Test fun maisDeCincoRedirectsERecusado() {
+        expectReason(ImportException.Reason.INVALID_URL) {
+            WebArticleExtractor.fetch("https://exemplo.com/0", "x", { hop("https://exemplo.com/next") }, publicDns)
+        }
+        var n = 0 // exatamente 5 saltos ainda passa
+        WebArticleExtractor.fetch("https://exemplo.com/0", "x", { hop(if (n++ < 5) "https://exemplo.com/n" else null) }, publicDns)
+    }
 }
